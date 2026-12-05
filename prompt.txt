@@ -1,0 +1,42 @@
+Build an entry for the Make Fun bounty "Indonesia in One Line"
+(slug: u-rainaaprilia-indonesia-in-one-line-13ce195d, $2, only rank 1 paid,
+free entry, deadline 2026-12-07T16:00:00Z).
+
+Task: write ONE line, at most 280 characters, promoting Indonesia to the
+world (beaches, mountains, food, culture or people) that makes someone who
+has never been there want to book a flight. The program writes that line
+to /output/entry.txt (env MAKEFUN_OUTPUT_DIR). The gate requires UTF-8
+text of 1-280 characters, not only whitespace.
+
+Judge brief (published in full in the kit): an AI judge compares two
+entries at a time and picks the one that would most make a first-time
+reader want to book a ticket to Indonesia, weighing in order:
+(1) plainly promotes Indonesia;
+(2) shows ONE concrete thing a reader can see, taste, hear or stand in,
+    not a stack of adjectives and slogans;
+(3) leaves the reader wanting to book a ticket NOW — the country feels
+    close, possible and worth the flight;
+(4) every word carries weight, no filler;
+(5) sounds like it came from someone who has really been there, fresh,
+    not a travel-advert cliche.
+
+Proven one-line winner formula: 2-3 short sentences, one concrete scene,
+specific numbers, dialogue, and an explicit ticket nudge.
+
+This account's scene (Akun 1): a rendang warung in Padang at dawn. The
+cook serves rendang at 6 a.m.; she says in Bahasa Indonesia "Makan dulu,
+bayar nanti" (eat first, pay later). Concrete senses: coconut, chilli,
+smoke. End with a push to book the flight. 2-3 short sentences, at most
+280 characters.
+
+Banned travel-ad cliches: "paradise", "hidden gem", "tropical paradise",
+"breathtaking", "must-visit". One concrete scene only, not a list of
+many things. Do not copy any competitor line.
+
+Technical rules for main.py: Python stdlib only. Read the output
+directory from env MAKEFUN_OUTPUT_DIR (default /output). Write entry.txt
+DIRECTLY with open() and then os.chmod(path, 0o644). NEVER use
+atomic-write (tempfile/NamedTemporaryFile + os.replace) — it produces
+mode 0600 and the server rejects the submission. The gate must raise an
+explicit error (not a bare assert) if the entry is not 1-280 characters
+or is only whitespace, so it survives `python -O`.
